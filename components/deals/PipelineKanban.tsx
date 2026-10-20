@@ -12,6 +12,7 @@ import {
 import { useMemo, useState } from "react";
 import { DealCard } from "./DealCard";
 import { StageColumn } from "./StageColumn";
+import type { AgentNote } from "@/lib/agent/notes";
 import type { Deal, DealStage, Property, User } from "@/types/domain";
 
 const STAGE_ORDER: DealStage[] = [
@@ -29,6 +30,7 @@ type Props = {
   members: Map<string, User>;
   orgAccentHex: string;
   onStageChange: (dealId: string, stage: DealStage) => void;
+  agentNotes?: Map<string, AgentNote>;
 };
 
 export function PipelineKanban({
@@ -37,6 +39,7 @@ export function PipelineKanban({
   members,
   orgAccentHex,
   onStageChange,
+  agentNotes,
 }: Props) {
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -110,6 +113,7 @@ export function PipelineKanban({
                 property={properties.get(d.propertyId)}
                 owner={members.get(d.ownerId)}
                 orgAccentHex={orgAccentHex}
+                agentNote={agentNotes?.get(d.id)}
               />
             ))}
           </StageColumn>

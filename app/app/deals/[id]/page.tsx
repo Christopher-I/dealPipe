@@ -6,13 +6,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { usePersona } from "@/components/shared/PersonaProvider";
-import {
-  getDeal,
-  getMember,
-  getProperty,
-  listActivities,
-  listDocuments,
-} from "@/lib/data";
+import { getMember, getProperty, listDocuments } from "@/lib/data";
+import { DealAgentPanel } from "@/components/agent/DealAgentPanel";
 import {
   ASSET_CLASS_LABEL,
   formatCompactMoney,
@@ -57,20 +52,32 @@ export default function DealDetailPage() {
 
   useEffect(() => {
     let alive = true;
+    const loadLive = async () => {
+      // The deal and its activity come from the live record, so anything the
+      // agent writes shows up here without a reload.
+      const res = await fetch(`/api/deals/${dealId}`, { cache: "no-store" });
+      const out = await res.json();
+      if (!alive || !out.ok) return;
+      setDeal(out.deal);
+      setActivities(out.activity);
+    };
+
     (async () => {
-      const d = await getDeal({ id: dealId });
+      const res = await fetch(`/api/deals/${dealId}`, { cache: "no-store" });
+      const out = await res.json();
+      const d: Deal | null = out.ok ? out.deal : null;
       if (!alive) return;
       setDeal(d);
       if (!d || d.orgId !== persona.orgId) {
         setLoaded(true);
         return;
       }
-      const [p, o, acts, docs] = await Promise.all([
+      const [p, o, docs] = await Promise.all([
         getProperty({ id: d.propertyId }),
         getMember({ id: d.ownerId }),
-        listActivities({ orgId: d.orgId, dealId: d.id }),
         listDocuments({ dealId: d.id }),
       ]);
+      const acts: Activity[] = out.activity ?? [];
       if (!alive) return;
       setProperty(p);
       setOwner(o);
@@ -85,8 +92,11 @@ export default function DealDetailPage() {
       setMemberById(map);
       setLoaded(true);
     })();
+
+    const t = setInterval(() => void loadLive(), 3000);
     return () => {
       alive = false;
+      clearInterval(t);
     };
   }, [dealId, persona.orgId]);
 
@@ -187,6 +197,7 @@ export default function DealDetailPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className="lg:col-span-2 space-y-5">
+          <DealAgentPanel orgId={persona.orgId} dealId={deal.id} />
           {property && <PropertyCard property={property} />}
           <NotesCard notes={deal.notes} />
           <ActivityCard activities={activities} memberById={memberById} />

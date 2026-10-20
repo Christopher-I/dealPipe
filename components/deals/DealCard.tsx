@@ -3,7 +3,9 @@
 import { useDraggable } from "@dnd-kit/core";
 import { CSS } from "@dnd-kit/utilities";
 import Link from "next/link";
+import { Bot, Clock } from "lucide-react";
 import { formatCompactMoney, formatDate } from "@/lib/format";
+import type { AgentNote } from "@/lib/agent/notes";
 import type { Deal, Property, User } from "@/types/domain";
 
 type Props = {
@@ -12,6 +14,7 @@ type Props = {
   owner?: User;
   orgAccentHex: string;
   draggable?: boolean;
+  agentNote?: AgentNote;
 };
 
 export function DealCard({
@@ -20,6 +23,7 @@ export function DealCard({
   owner,
   orgAccentHex,
   draggable = true,
+  agentNote,
 }: Props) {
   const { attributes, listeners, setNodeRef, transform, isDragging } =
     useDraggable({
@@ -116,6 +120,70 @@ export function DealCard({
           </span>
         </div>
       </div>
+
+      {agentNote?.movedByAgent && (
+        <div
+          className="mt-3 rounded-[var(--radius-sub-card)] px-3 py-2 flex gap-2"
+          style={{ backgroundColor: "var(--color-surface-warm)" }}
+        >
+          <Bot
+            size={12}
+            className="mt-0.5 shrink-0"
+            style={{ color: "var(--color-accent)" }}
+          />
+          <div className="min-w-0">
+            <p
+              style={{
+                color: "var(--color-text-2)",
+                fontSize: "var(--text-meta)",
+              }}
+            >
+              Moved by the agent
+            </p>
+            {agentNote.movedByAgent.reason && (
+              <p
+                className="mt-0.5"
+                style={{
+                  color: "var(--color-text-muted)",
+                  fontSize: "var(--text-meta)",
+                }}
+              >
+                {agentNote.movedByAgent.reason}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {(agentNote?.waiting || agentNote?.stale) && (
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {agentNote.waiting > 0 && (
+            <span
+              className="inline-flex items-center gap-1 h-6 px-2 rounded-full"
+              style={{
+                backgroundColor: "var(--color-surface-peach)",
+                color: "var(--color-accent-deep)",
+                fontSize: "var(--text-chip)",
+              }}
+            >
+              <Clock size={10} />
+              {agentNote.waiting} awaiting approval
+            </span>
+          )}
+          {agentNote.stale > 0 && (
+            <span
+              className="inline-flex items-center h-6 px-2 rounded-full border"
+              style={{
+                borderColor: "var(--color-accent-soft-2)",
+                color: "var(--color-accent-deep)",
+                fontSize: "var(--text-chip)",
+              }}
+            >
+              {agentNote.stale} stale, redrafting
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
 }

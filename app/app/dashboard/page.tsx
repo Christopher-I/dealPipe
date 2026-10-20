@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { History, RotateCw, TrendingUp } from "lucide-react";
 
 import { usePersona } from "@/components/shared/PersonaProvider";
+import type { Deal } from "@/types/domain";
 import { AccountCard } from "@/components/dashboard/AccountCard";
 import { ActivityManagerCard } from "@/components/dashboard/ActivityManagerCard";
 import { AiPromptHero } from "@/components/dashboard/AiPromptHero";
@@ -18,7 +19,7 @@ import { SystemLockCard } from "@/components/dashboard/SystemLockCard";
 import { VerticalActionRail } from "@/components/dashboard/VerticalActionRail";
 import { YearChartCard } from "@/components/dashboard/YearChartCard";
 
-import { getDealsSummary, listDeals } from "@/lib/data";
+
 
 export default function DashboardPage() {
   const { persona } = usePersona();
@@ -30,17 +31,29 @@ export default function DashboardPage() {
 
   useEffect(() => {
     let alive = true;
-    Promise.all([
-      listDeals({ orgId: persona.orgId }),
-      getDealsSummary({ orgId: persona.orgId }),
-    ]).then(([deals, summary]) => {
-      if (!alive) return;
-      const won = summary.byStage.closed_won.valueUsd / 1000 / 52;
+    // The live record, same as the pipeline, so the dashboard cannot disagree
+    // with the board after the agent has moved something.
+    (async () => {
+      const res = await fetch(`/api/deals?orgId=${persona.orgId}`, {
+        cache: "no-store",
+      });
+      const payload = await res.json();
+      if (!alive || !payload.ok) return;
+      const deals: Deal[] = payload.deals;
+
+      const wonValueUsd = deals
+        .filter((d) => d.stage === "closed_won")
+        .reduce((sum, d) => sum + d.amountUsd, 0);
+      const pipelineValueUsd = deals
+        .filter((d) => d.stage !== "closed_lost")
+        .reduce((sum, d) => sum + d.amountUsd, 0);
+
+      const won = wonValueUsd / 1000 / 52;
       const inflow = won > 0 ? won : 23_194.8;
       const outflow = inflow * 0.35;
       setIncome(Math.round(inflow * 100) / 100);
       setPaid(Math.round(outflow * 100) / 100);
-      setStocks(summary.pipelineValueUsd / 1_000_000);
+      setStocks(pipelineValueUsd / 1_000_000);
 
       const now = Date.now();
       const upcoming = deals
@@ -57,7 +70,7 @@ export default function DashboardPage() {
         );
         setDaysToClose(Math.min(99, days));
       }
-    });
+    })();
     return () => {
       alive = false;
     };

@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePersona } from "@/components/shared/PersonaProvider";
 import { DealTable } from "@/components/deals/DealTable";
 import { PipelineKanban } from "@/components/deals/PipelineKanban";
 import { ViewToggle } from "@/components/deals/ViewToggle";
-import { listDeals, listOrgMembers, listProperties } from "@/lib/data";
+import { listOrgMembers, listProperties } from "@/lib/data";
+import { buildAgentNotes, type AgentNote } from "@/lib/agent/notes";
+import { toast } from "@/lib/toast";
 import { STAGE_LABEL } from "@/lib/format";
 import type { Deal, DealStage, Property, User } from "@/types/domain";
 
@@ -25,28 +27,56 @@ export default function DealsPage() {
   const [properties, setProperties] = useState<Map<string, Property>>(new Map());
   const [members, setMembers] = useState<Map<string, User>>(new Map());
   const [stageFilter, setStageFilter] = useState<DealStage | "all">("all");
+  const [agentNotes, setAgentNotes] = useState<Map<string, AgentNote>>(new Map());
+
+  // The board reads the live record, so a deal the agent moved appears here
+  // without anyone reloading the page.
+  const loadDeals = useCallback(async () => {
+    const res = await fetch(`/api/deals?orgId=${persona.orgId}`, {
+      cache: "no-store",
+    });
+    const out = await res.json();
+    if (!out.ok) return;
+    setDeals(out.deals);
+    setAgentNotes(buildAgentNotes(out.ledger, out.drafts));
+  }, [persona.orgId]);
 
   useEffect(() => {
     let alive = true;
     Promise.all([
-      listDeals({ orgId: persona.orgId }),
       listProperties({ orgId: persona.orgId }),
       listOrgMembers({ orgId: persona.orgId }),
-    ]).then(([d, p, m]) => {
+    ]).then(([p, m]) => {
       if (!alive) return;
-      setDeals(d);
       setProperties(new Map(p.map((x) => [x.id, x])));
       setMembers(new Map(m.map((x) => [x.id, x])));
     });
+    const first = setTimeout(() => void loadDeals(), 0);
+    const t = setInterval(() => void loadDeals(), 3000);
     return () => {
       alive = false;
+      clearTimeout(first);
+      clearInterval(t);
     };
-  }, [persona.orgId]);
+  }, [persona.orgId, loadDeals]);
 
+  // A drag is a write, through the same layer the agent uses.
   const handleStageChange = (dealId: string, stage: DealStage) => {
     setDeals((prev) =>
       prev.map((d) => (d.id === dealId ? { ...d, stage } : d)),
     );
+    void (async () => {
+      const res = await fetch(`/api/deals/${dealId}/stage`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ stage, by: persona.id }),
+      });
+      const out = await res.json();
+      if (out.result?.status === "refused") {
+        toast(out.result.violations?.[0]?.message ?? "That move was refused");
+      }
+      await loadDeals();
+    })();
   };
 
   const counts = useMemo(() => {
@@ -113,6 +143,7 @@ export default function DealsPage() {
           members={members}
           orgAccentHex={persona.orgAccentHex}
           onStageChange={handleStageChange}
+          agentNotes={agentNotes}
         />
       ) : (
         <DealTable

@@ -2,6 +2,7 @@
 
 import { ArrowLeft, Menu, Plus, Search } from "lucide-react";
 import Link from "next/link";
+import { AgentNav } from "./AgentNav";
 import { Logo } from "./Logo";
 import { PersonaPill } from "./PersonaPill";
 import { toast } from "@/lib/toast";
@@ -40,6 +41,8 @@ export function Topbar() {
           <Logo size="md" href="/" />
         </div>
       </div>
+
+      <AgentNav />
 
       <div className="flex items-center gap-2 ml-auto min-w-0">
         <button
