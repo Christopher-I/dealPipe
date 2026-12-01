@@ -36,12 +36,13 @@ function FaceVeryHappy() {
 
 export function ReviewRatingCard({
   question = "How is your portfolio performing?",
-}: { question?: string }) {
+  className = "",
+}: { question?: string; className?: string }) {
   const [selected, setSelected] = useState<string | null>(null);
 
   return (
     <div
-      className="rounded-[var(--radius-card)] border p-6 flex flex-col gap-4"
+      className={`rounded-[var(--radius-card)] border p-5 sm:p-6 flex flex-col gap-4 ${className}`}
       style={{
         backgroundColor: "var(--color-surface)",
         borderColor: "var(--color-border)",
@@ -89,7 +90,7 @@ export function ReviewRatingCard({
               type="button"
               aria-label={f.label}
               onClick={() => setSelected(f.id)}
-              className="w-11 h-11 rounded-full flex items-center justify-center border transition-colors duration-200"
+              className="flex-1 max-w-11 min-w-0 aspect-square rounded-full flex items-center justify-center border transition-colors duration-200"
               style={{
                 backgroundColor: active
                   ? "var(--color-surface-peach)"

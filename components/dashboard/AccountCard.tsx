@@ -8,13 +8,13 @@ import { toast } from "@/lib/toast";
 export function AccountCard() {
   return (
     <div
-      className="rounded-[var(--radius-card)] border p-5 flex flex-col gap-4 h-full"
+      className="@container rounded-[var(--radius-card)] border p-5 flex flex-col gap-4 h-full"
       style={{
         backgroundColor: "var(--color-surface)",
         borderColor: "var(--color-border)",
       }}
     >
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2">
           <span
             className="w-7 h-7 rounded-full flex items-center justify-center"
@@ -56,8 +56,9 @@ export function AccountCard() {
           className="font-medium tabular mt-1"
           style={{
             color: "var(--color-text)",
-            fontSize: "var(--text-metric-lg)",
+            fontSize: "clamp(1.25rem, 11.5cqw, 1.625rem)",
             letterSpacing: "0.02em",
+            whiteSpace: "nowrap",
           }}
         >
           <span className="mr-2">•••• ••••</span>
@@ -71,7 +72,7 @@ export function AccountCard() {
           onClick={() =>
             toast("Demo: opens deposit flow", { tone: "success" })
           }
-          className="h-10 px-6 rounded-full font-medium"
+          className="h-10 px-4 @[230px]:px-6 rounded-full font-medium"
           style={{
             backgroundColor: "var(--color-ink)",
             color: "var(--color-text-on-ink)",
@@ -83,7 +84,7 @@ export function AccountCard() {
         <button
           type="button"
           onClick={() => toast("Demo: opens transfer flow")}
-          className="h-10 px-6 rounded-full font-medium border"
+          className="h-10 px-4 @[230px]:px-6 rounded-full font-medium border"
           style={{
             backgroundColor: "var(--color-surface)",
             borderColor: "var(--color-border)",
@@ -100,7 +101,7 @@ export function AccountCard() {
         style={{ backgroundColor: "var(--color-border)" }}
       />
 
-      <div className="flex items-end justify-between gap-3">
+      <div className="flex items-end justify-between gap-3 flex-wrap">
         <div>
           <p
             style={{
@@ -111,7 +112,7 @@ export function AccountCard() {
             Platform fee
           </p>
           <p
-            className="font-medium tabular mt-1"
+            className="font-medium tabular mt-1 whitespace-nowrap"
             style={{
               color: "var(--color-text)",
               fontSize: "var(--text-metric-md)",
@@ -131,11 +132,11 @@ export function AccountCard() {
         </div>
         <Link
           href="/app/settings/billing"
-          className="inline-flex items-center gap-2.5 pl-1.5 pr-3.5 h-11 rounded-full"
+          className="inline-flex items-center gap-2.5 pl-1.5 pr-3.5 h-11 rounded-full whitespace-nowrap shrink-0"
           style={{ backgroundColor: "var(--color-surface-peach)" }}
         >
           <span
-            className="w-8 h-8 rounded-full flex items-center justify-center"
+            className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
             style={{
               backgroundColor: "var(--color-accent)",
               color: "var(--color-text-on-accent)",

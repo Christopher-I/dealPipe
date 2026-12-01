@@ -39,7 +39,7 @@ export function AnnualProfitsCard() {
 
   return (
     <div
-      className="rounded-[var(--radius-card-lg)] border p-6 flex flex-col gap-4 h-full"
+      className="rounded-[var(--radius-card-lg)] border p-5 sm:p-6 flex flex-col gap-4 h-full"
       style={{
         backgroundColor: "var(--color-surface)",
         borderColor: "var(--color-border)",

@@ -45,15 +45,15 @@ export function MainStocksCard({
 
   return (
     <div
-      className="rounded-[var(--radius-card)] border p-5 flex flex-col gap-3 h-full"
+      className="@container rounded-[var(--radius-card)] border p-5 flex flex-col gap-3 h-full"
       style={{
         backgroundColor: "var(--color-surface)",
         borderColor: "var(--color-border)",
       }}
     >
-      <div className="flex items-start justify-between">
+      <div className="flex items-start justify-between gap-2">
         <div
-          className="w-9 h-9 rounded-full flex items-center justify-center"
+          className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
           style={{
             backgroundColor: "var(--color-surface-warm)",
             color: "var(--color-text-2)",
@@ -62,10 +62,11 @@ export function MainStocksCard({
           <Activity size={16} />
         </div>
         <p
-          className="font-medium tabular text-right"
+          className="font-medium tabular text-right whitespace-nowrap"
           style={{
             color: "var(--color-text)",
-            fontSize: "var(--text-metric-lg)",
+            fontSize: "clamp(1.125rem, 13cqw, 1.625rem)",
+            lineHeight: "36px",
           }}
         >
           <span
@@ -81,7 +82,7 @@ export function MainStocksCard({
       <svg
         viewBox="0 0 500 80"
         preserveAspectRatio="none"
-        className="w-full flex-1 min-h-[60px]"
+        className="w-full flex-1 min-h-[36px]"
         aria-hidden
       >
         <path
@@ -102,8 +103,8 @@ export function MainStocksCard({
         />
       </svg>
 
-      <div className="flex items-end justify-between">
-        <div>
+      <div className="flex items-end justify-between gap-2">
+        <div className="min-w-0">
           <p
             className="font-medium"
             style={{
@@ -123,7 +124,7 @@ export function MainStocksCard({
           </p>
         </div>
         <span
-          className="inline-flex items-center h-7 px-3 rounded-full font-medium"
+          className="inline-flex items-center h-7 px-3 rounded-full font-medium shrink-0"
           style={{
             backgroundColor: "var(--color-surface-peach)",
             color: "var(--color-accent)",

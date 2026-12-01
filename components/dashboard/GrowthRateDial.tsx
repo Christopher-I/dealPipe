@@ -29,8 +29,9 @@ export function GrowthRateDial({ percent, label = "Growth rate" }: Props) {
       className="relative rounded-full flex items-center justify-center aspect-square"
       style={{
         backgroundColor: "var(--color-dial-bg)",
-        width: size,
-        height: size,
+        // Sized by the tile it sits in (a size container), capped at the
+        // design size, so it never pokes out of a short or narrow tile.
+        width: `min(100cqw, 100cqh, ${size}px)`,
       }}
     >
       <svg

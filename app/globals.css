@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
 @theme {
+  /* ─── Layout tiers ────────────────────────────────────────── */
+  /* Mobile < 640 (sm) · Tablet 640–1199 · Desktop ≥ 1200 (desk).
+     Stock xl (1280) put a full-screen 1280-wide laptop on the edge of the
+     tablet layout, so the dashboard's desktop tier starts here instead. */
+  --breakpoint-desk: 75rem;
+
   /* ─── Surfaces & backgrounds ─────────────────────────────── */
   --color-page: #e8e5e0;
   --color-bg: #f1efec;

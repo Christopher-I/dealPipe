@@ -26,7 +26,7 @@ export function WorkspacesList() {
 
   return (
     <div
-      className="rounded-[var(--radius-sub-card)] border p-5 flex flex-col gap-4 min-w-0"
+      className="rounded-[var(--radius-sub-card)] border p-4 sm:p-5 flex flex-col gap-4 min-w-0"
       style={{
         backgroundColor: "var(--color-surface)",
         borderColor: "var(--color-border)",
@@ -65,7 +65,7 @@ export function WorkspacesList() {
                 setSelected(it.label);
                 toast(it.label);
               }}
-              className="flex items-center gap-3 rounded-full px-3 py-2 text-left min-w-0 w-full"
+              className="flex items-center gap-2.5 rounded-full px-2 py-2 text-left min-w-0 w-full"
               style={{
                 backgroundColor: active
                   ? "var(--color-surface-warm)"
