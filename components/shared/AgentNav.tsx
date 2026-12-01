@@ -48,7 +48,7 @@ export function AgentNav() {
   }, [persona.orgId]);
 
   return (
-    <nav className="hidden md:flex items-center gap-1">
+    <nav className="order-3 w-full lg:order-2 lg:w-auto flex items-center gap-1">
       {LINKS.map((link) => {
         const active = pathname.startsWith(link.href);
         const isApprovals = link.href === "/app/approvals";
@@ -56,7 +56,7 @@ export function AgentNav() {
           <Link
             key={link.href}
             href={link.href}
-            className="h-10 px-4 rounded-[var(--radius-chip)] flex items-center gap-2 border"
+            className="h-10 px-4 rounded-[var(--radius-chip)] flex flex-1 sm:flex-none items-center justify-center gap-2 border whitespace-nowrap"
             style={{
               backgroundColor: active
                 ? "var(--color-surface-peach)"

@@ -10,11 +10,11 @@ export function DateTaskRow({ date }: { date: Date }) {
   const month = date.toLocaleDateString("en-US", { month: "long" });
 
   return (
-    <div className="flex items-center gap-3 sm:gap-5 flex-wrap">
+    <div className="flex items-center gap-3 sm:gap-5 flex-wrap sm:flex-nowrap">
       <button
         type="button"
         onClick={() => toast(`${weekday}, ${month} ${dayNum}`)}
-        className="w-[64px] h-[64px] sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center border shrink-0"
+        className="w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center border shrink-0"
         style={{
           backgroundColor: "var(--color-surface)",
           borderColor: "var(--color-border-strong)",
@@ -50,12 +50,13 @@ export function DateTaskRow({ date }: { date: Date }) {
           {month}
         </span>
       </div>
-      <ShowMyTasksPill />
+      {/* Mobile: full-width second line. Tablet up: inline. */}
+      <ShowMyTasksPill className="order-last w-full sm:order-none sm:w-auto" />
       <button
         type="button"
         aria-label="Calendar"
         onClick={() => toast("Demo: opens calendar")}
-        className="relative w-12 h-12 rounded-full flex items-center justify-center border shrink-0"
+        className="relative w-12 h-12 rounded-full flex items-center justify-center border shrink-0 ml-auto desk:ml-0"
         style={{
           backgroundColor: "var(--color-surface)",
           borderColor: "var(--color-border)",

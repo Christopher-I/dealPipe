@@ -40,7 +40,7 @@ export function MetricCard({
 
   return (
     <div
-      className="rounded-[var(--radius-card)] border p-5 flex flex-col gap-4 h-full"
+      className="@container rounded-[var(--radius-card)] border p-5 flex flex-col gap-4 h-full"
       style={{
         backgroundColor: "var(--color-surface)",
         borderColor: "var(--color-border)",
@@ -67,7 +67,7 @@ export function MetricCard({
         />
       </div>
 
-      <div className="flex items-end justify-between gap-3 mt-auto flex-wrap min-w-0">
+      <div className="flex items-end justify-between gap-3 mt-auto min-w-0">
         <div className="min-w-0">
           <p
             style={{
@@ -78,10 +78,10 @@ export function MetricCard({
             {label}
           </p>
           <p
-            className="font-medium tabular mt-1"
+            className="font-medium tabular mt-1 whitespace-nowrap"
             style={{
               color: "var(--color-text)",
-              fontSize: "clamp(1.375rem, 4.5vw, 1.875rem)",
+              fontSize: "clamp(1.25rem, 11.5cqw, 1.875rem)",
               lineHeight: "var(--text-metric-xl--line-height)",
             }}
           >
@@ -101,7 +101,8 @@ export function MetricCard({
             onClick={() =>
               toast(action.onClickToast ?? `Opens ${action.line2}`)
             }
-            className="inline-flex items-center gap-2.5 pl-1.5 pr-3.5 h-11 rounded-full"
+            aria-label={`${action.line1} ${action.line2}`}
+            className="inline-flex items-center gap-2.5 px-1.5 @[270px]:pr-3.5 h-11 rounded-full shrink-0"
             style={{ backgroundColor: "var(--color-surface-peach)" }}
           >
             <span
@@ -114,7 +115,7 @@ export function MetricCard({
               <action.icon size={14} />
             </span>
             <span
-              className="flex flex-col leading-tight items-start whitespace-nowrap"
+              className="hidden @[270px]:flex flex-col leading-tight items-start whitespace-nowrap"
               style={{
                 color: "var(--color-text-2)",
                 fontSize: "var(--text-chip)",

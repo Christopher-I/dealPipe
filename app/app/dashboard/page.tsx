@@ -84,22 +84,22 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col xl:flex-row xl:items-center gap-4 xl:gap-8 mt-1">
+      <div className="flex flex-col desk:flex-row desk:items-center gap-4 desk:gap-6 mt-1">
         <DateTaskRow date={today} />
         <AiPromptHero />
       </div>
 
       <div className="flex gap-4">
-        <div className="hidden lg:block">
+        <div className="hidden desk:block">
           <VerticalActionRail />
         </div>
 
         <div className="flex-1 flex flex-col gap-4 min-w-0">
           {/* ── Row 1 ── */}
-          <div className="grid gap-4 grid-cols-1 xl:grid-cols-[minmax(0,3fr)_minmax(0,3fr)_minmax(0,6fr)]">
+          <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 desk:grid-cols-[minmax(0,3.2fr)_minmax(0,3fr)_minmax(0,5.8fr)] xl:grid-cols-[minmax(0,3fr)_minmax(0,3fr)_minmax(0,6fr)]">
             <AccountCard />
 
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3 sm:gap-4">
               <MetricCard
                 icon={RotateCw}
                 label="Pipeline inflow"
@@ -115,21 +115,29 @@ export default function DashboardPage() {
               />
             </div>
 
-            {/* Right cluster — collapses to single column below xl */}
-            <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,2fr)] xl:grid-rows-[minmax(0,1fr)_minmax(0,1fr)]">
-              <SystemLockCard />
-              <DaysCountdownCard
-                days={daysToClose}
-                totalDays={30}
-                subtitle="To next close"
-              />
-              <div className="sm:col-span-2 xl:col-span-1">
+            {/* Right cluster. One composition at every size:
+                lock | days | year chart over dial | NAV.
+                Mobile runs it on six equal tracks so tiles pair up,
+                tablet gives it the full row at a fixed tile height,
+                desktop stretches it against the two columns beside it. */}
+            <div className="grid gap-3 grid-cols-6 sm:col-span-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,2fr)] sm:auto-rows-[200px] desk:col-span-1 desk:grid-rows-[minmax(0,1fr)_minmax(0,1fr)]">
+              <div className="col-span-2 sm:col-span-1">
+                <SystemLockCard />
+              </div>
+              <div className="col-span-4 sm:col-span-1">
+                <DaysCountdownCard
+                  days={daysToClose}
+                  totalDays={30}
+                  subtitle="To next close"
+                />
+              </div>
+              <div className="col-span-3 sm:col-span-1">
                 <YearChartCard />
               </div>
-              <div className="flex items-center justify-center sm:col-span-2 xl:col-span-2">
+              <div className="col-span-3 sm:col-span-2 flex items-center justify-center [container-type:size]">
                 <GrowthRateDial percent={growthPercent} />
               </div>
-              <div className="sm:col-span-2 xl:col-span-1">
+              <div className="col-span-6 sm:col-span-1">
                 <MainStocksCard
                   value={stocks}
                   title="Portfolio NAV"
@@ -141,11 +149,21 @@ export default function DashboardPage() {
           </div>
 
           {/* ── Row 2 ── */}
-          <div className="grid gap-4 grid-cols-1 lg:grid-cols-2 xl:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,3fr)]">
-            <AnnualProfitsCard />
-            <ActivityManagerCard amount={barChartTop} />
-            <div className="lg:col-span-2 xl:col-span-1">
-              <ReviewRatingCard />
+          {/* Mobile: profits, activity, review stacked.
+              Small tablet: profits | review, activity full width below.
+              Tablet: profits + review share the left column, activity the right.
+              Desktop: profits | activity | review. */}
+          <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] desk:grid-cols-[minmax(0,3fr)_minmax(0,6fr)_minmax(0,3fr)] min-[87.5rem]:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,3fr)]">
+            <div className="contents md:flex md:flex-col md:gap-4 desk:contents">
+              <div className="order-1 md:flex-1 min-w-0">
+                <AnnualProfitsCard />
+              </div>
+              <div className="order-3 sm:order-2 desk:order-3 min-w-0">
+                <ReviewRatingCard className="sm:max-md:h-full sm:max-md:justify-between" />
+              </div>
+            </div>
+            <div className="order-2 sm:order-3 sm:col-span-2 md:col-span-1 desk:order-2 min-w-0">
+              <ActivityManagerCard amount={barChartTop} />
             </div>
           </div>
         </div>

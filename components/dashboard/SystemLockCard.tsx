@@ -17,7 +17,7 @@ export function SystemLockCard() {
           { tone: locked ? "default" : "success" },
         );
       }}
-      className="rounded-[var(--radius-card)] border p-5 flex flex-col items-center justify-center gap-2 h-full w-full"
+      className="rounded-[var(--radius-card)] border px-2 py-5 flex flex-col items-center justify-center gap-2 h-full w-full text-center"
       style={{
         backgroundColor: "var(--color-surface)",
         borderColor: "var(--color-border)",

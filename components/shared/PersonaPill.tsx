@@ -26,7 +26,7 @@ export function PersonaPill() {
           {persona.initials}
         </span>
         {/* Name + title hidden on small screens — avatar+chevron only */}
-        <span className="hidden md:flex flex-col leading-tight items-start min-w-0">
+        <span className="hidden lg:flex flex-col leading-tight items-start min-w-0">
           <span
             className="font-medium truncate"
             style={{

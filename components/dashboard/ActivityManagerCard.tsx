@@ -22,7 +22,7 @@ export function ActivityManagerCard({ amount }: { amount: string }) {
 
   return (
     <div
-      className="rounded-[var(--radius-card-lg)] border p-6 flex flex-col gap-5 min-w-0"
+      className="@container rounded-[var(--radius-card-lg)] border p-5 sm:p-6 flex flex-col gap-5 min-w-0 w-full h-full"
       style={{
         backgroundColor: "var(--color-surface)",
         borderColor: "var(--color-border)",
@@ -75,10 +75,10 @@ export function ActivityManagerCard({ amount }: { amount: string }) {
         </div>
       </div>
 
-      {/* Search + chips: stacks below md, side-by-side above */}
-      <div className="flex flex-col md:flex-row md:items-center gap-3 min-w-0">
+      {/* Search + chips: side by side when the card itself is wide enough */}
+      <div className="flex flex-col @[440px]:flex-row @[440px]:items-center gap-3 min-w-0">
         <div
-          className="flex items-center gap-2 flex-1 h-10 px-4 rounded-full min-w-0"
+          className="flex items-center gap-2 h-10 shrink-0 @[440px]:flex-1 px-4 rounded-full min-w-0"
           style={{ backgroundColor: "var(--color-surface-warm)" }}
         >
           <Search
@@ -138,10 +138,10 @@ export function ActivityManagerCard({ amount }: { amount: string }) {
       </div>
 
       {!collapsed && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,3fr)] gap-4">
+        <div className="grid grid-cols-1 @[330px]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @[450px]:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,3fr)] gap-3 sm:gap-4">
           <ActivityBarMini amount={amount} />
           <WorkspacesList />
-          <div className="sm:col-span-2 xl:col-span-1">
+          <div className="@[330px]:col-span-2 @[450px]:col-span-1">
             <WalletVerifyCard />
           </div>
         </div>
